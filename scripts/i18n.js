@@ -204,6 +204,7 @@ export const arrActiveLangs = [
     { code: 'pt-br', display: 'Brazilian Portuguese', emoji: '🇧🇷' },
     { code: 'cnr', display: 'Montenegrin', emoji: '🇲🇪' },
     { code: 'es-mx', display: 'Mexican Spanish', emoji: '🇲🇽' },
+    { code: 'id', display: 'Bahasa Indonesia', emoji: '🇮🇩' },
     { code: 'ph', display: 'Filipino', emoji: '🇵🇭' },
     { code: 'uwu', display: 'UwU', emoji: '🐈' },
 ];
