@@ -23,6 +23,15 @@ export default merge(common, {
         client: {
             overlay: false,
         },
+        // AlphaSwap sends no CORS headers: proxy it through the dev server
+        proxy: {
+            '/alphaswap': {
+                target: 'https://swap.alphapool.tech',
+                changeOrigin: true,
+                secure: true,
+                pathRewrite: { '^/alphaswap': '' },
+            },
+        },
     },
     plugins: [
         new webpack.DefinePlugin({
