@@ -291,10 +291,15 @@ export async function start() {
             '<h6 style="color:#dcdf6b;font-family:mono !important;"><pre style="color: inherit;">Analytics disabled to honour "Do Not Track" browser setting, you may manually enable if desired, though!</pre></h6>';
     } else {
         // Load from storage, or use defaults
+        // Note: `arrAnalytics` was rebuilt above with translated stat strings,
+        // so the default level must be re-resolved by name from the new array.
+        // Reusing the old `cAnalyticsLevel` object would carry stale
+        // (untranslated) stat strings that no longer match `STATS`.
         setAnalytics(
             (cAnalyticsLevel =
                 arrAnalytics.find((a) => a.name === strSettingAnalytics) ||
-                cAnalyticsLevel),
+                arrAnalytics.find((a) => a.name === cAnalyticsLevel.name) ||
+                arrAnalytics[0]),
             true
         );
     }
@@ -460,13 +465,9 @@ async function setAnalytics(level, fSilent = false) {
     for (i; i < cAnalyticsLevel.stats.length; i++) {
         const cStat = cAnalyticsLevel.stats[i];
         // This formats Stat keys into { $key $(padding) $description }
-        strDesc +=
-            cStatKeys
-                .find((a) => STATS[a] === cStat)
-                .padEnd(nLongestKeyLen, ' ') +
-            ': ' +
-            cStat +
-            '<br>';
+        // Fall back to an empty key if the stat is unknown, rather than throwing
+        const strKey = cStatKeys.find((a) => STATS[a] === cStat) ?? '';
+        strDesc += strKey.padEnd(nLongestKeyLen, ' ') + ': ' + cStat + '<br>';
     }
 
     // Set display + notify if allowed
